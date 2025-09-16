@@ -1,7 +1,13 @@
+import Footer from "./components/footer";
+import Header from "./components/header";
+import Home from "./pages/home";
+
 const App = () => {
   return (
     <main>
-      <h1 className="font-bold text-center my-20">AC Tools</h1>
+      <Header/>
+      <Home/>
+      <Footer/>
     </main>
   );
 };
