@@ -53,6 +53,7 @@ export default {
       },
       fontFamily: {
         satoshi: ["Satoshi", "sans-serif"],
+        centra: ['"Centra No2 TRIAL"', "sans-serif"],
       },
     },
   },
