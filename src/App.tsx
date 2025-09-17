@@ -4,11 +4,13 @@ import Home from "./pages/home";
 
 const App = () => {
   return (
-    <main>
-      <Header/>
-      <Home/>
-      <Footer/>
-    </main>
+    <div>
+      <Header />
+      <main className="pt-16 pb-16">
+        <Home />
+      </main>
+      <Footer />
+    </div>
   );
 };
 

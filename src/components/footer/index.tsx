@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const Footer = () => {
   return (
-    <div className="flex justify-between p-5 bg-white">
+    <div className="flex justify-between p-5 bg-white fixed w-full bottom-0 left-0 z-50">
       <div className="text-[#787575] font-semibold text-sm ">
         <ul className="flex gap-2 cursor-pointer">
           <li>
