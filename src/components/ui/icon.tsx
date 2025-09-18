@@ -10,6 +10,7 @@ const iconVariants = cva("cursor-pointer", {
     size: {
       sm: "text-sm",
       xl: "text-2xl",
+      wh: "h-4 w-4",
     },
   },
   defaultVariants: {
