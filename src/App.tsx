@@ -1,16 +1,11 @@
 import Footer from "./components/footer";
 import Header from "./components/header";
+import LeftMenu from "./components/left-menu";
 import Home from "./pages/home";
 
 const App = () => {
   return (
-    <div>
-      <Header />
-      <main className="pt-16 pb-16">
-        <Home />
-      </main>
-      <Footer />
-    </div>
+    <LeftMenu/>
   );
 };
 

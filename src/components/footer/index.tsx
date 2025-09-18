@@ -1,6 +1,7 @@
 import { File, Send } from "lucide-react";
 import { faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Icon } from "../ui/icon";
 
 const Footer = () => {
   return (
@@ -16,20 +17,22 @@ const Footer = () => {
         </ul>
       </div>
       <div>
-        <ul className="flex text-[#787575] gap-6 cursor-pointer">
+        <ul className="flex gap-6">
           <li>
             <a>
-              <FontAwesomeIcon icon={faXTwitter} className="text-2xl" />
+              <Icon icon={<FontAwesomeIcon icon={faXTwitter}/>} variant={"default"} size={"xl"} ></Icon>
+              
             </a>
           </li>
           <li>
             <a>
-              <Send className="text-sm"></Send>
+              <Icon icon={ <Send />} variant={"default"} size={"sm"}></Icon>
+             
             </a>
           </li>
           <li>
             <a>
-              <File className="text-sm"></File>
+              <Icon icon={ <File />} variant={"default"} size={"sm"}></Icon>
             </a>
           </li>
         </ul>

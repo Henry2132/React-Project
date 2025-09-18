@@ -14,13 +14,13 @@ const LeftMenu = () => {
         <ul className="space-y-2">
           <li>
             <a className="flex items-center gap-2">
-              <Icon icon={<img src={token} className="object-cover" />} />
+              <Icon icon={<img src={token} className="object-cover" />} size={"wh"} />
               Token
             </a>
           </li>
           <li>
             <a className="flex items-center gap-2">
-              <Icon icon={<img src={NFT} className="object-cover" />} />
+              <Icon icon={<img src={NFT} className="object-cover" />} size={"wh"} />
               NFT
             </a>
           </li>
@@ -28,13 +28,13 @@ const LeftMenu = () => {
         <ul className="space-y-2">
           <li>
             <a className="flex items-center gap-2">
-              <Icon icon={<img src={X} className="object-cover" />} />
+              <Icon icon={<img src={X} className="object-cover" />}size={"wh"} />
               Twitter / X
             </a>
           </li>
           <li>
             <a className="flex items-center gap-2">
-              <Icon icon={<img src={tele} className="object-cover" />} />
+              <Icon icon={<img src={tele} className="object-cover" />}size={"wh"} />
               Telegram
             </a>
           </li>
