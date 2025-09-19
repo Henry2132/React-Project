@@ -5,7 +5,7 @@ import X from "../../images/1709286297038_twitter.svg fill.png";
 import tele from "../../images/Tele.png";
 const LeftMenu = () => {
   return (
-    <div className="bg-white h-screen w-52 flex flex-col">
+    <div className="  h-screen w-52 bg-white z-50 flex flex-col ">
       <div className="p-5 border border-solid border-[#EBECEC] flex justify-center">
         <a className="text-[#00706E] cursor-pointer mt-1 text-center">AVW3</a>
       </div>
