@@ -1,12 +1,7 @@
-import Footer from "./components/footer";
-import Header from "./components/header";
-import LeftMenu from "./components/left-menu";
-import Home from "./pages/home";
+import Profile from "./components/profile";
 
 const App = () => {
-  return (
-    <LeftMenu/>
-  );
+  return <Profile />;
 };
 
 export default App;

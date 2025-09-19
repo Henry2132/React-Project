@@ -1,0 +1,149 @@
+import frame from "../../images/Frame.png";
+import { Icon } from "../ui/icon";
+import vector from "../../images/Vector.png";
+import tele from "../../images/Tele.png";
+import git from "../../images/git.png";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { useState } from "react";
+const Account = () => {
+  const [showEdit, setEdit] = useState(false);
+  return (
+    <>
+      <div className="bg-white rounded-lg  w-80 p-6">
+        <div className="flex gap-3">
+          <img src={frame} />
+          <div>
+            <p className=" text-base text-black">John</p>
+            <span className="text-[#787575] font-semibold text-sm">
+              0x4aq...gfr6j5lda
+            </span>
+          </div>
+        </div>
+        <div className="mt-4">
+          <div className="font-semibold">
+            <p className="text-lg">Balance</p>
+            <p className="text-[#787575] text-sm">200 ZKN</p>
+          </div>
+          <div className="mt-4 font-semibold">
+            <p className="text-lg">Biography</p>
+            <p className="text-[#787575] text-sm">None</p>
+          </div>
+          <div className="mt-4 font-semibold">
+            <p className="text-lg mb-2">Social Links</p>
+            <ul className="flex gap-3">
+              <li>
+                <Icon
+                  icon={<img src={vector} className="object-cover" />}
+                  size={"sm"}
+                />
+              </li>
+              <li>
+                <Icon
+                  icon={<img src={tele} className="object-cover" />}
+                  size={"wh"}
+                />
+              </li>
+              <li>
+                <Icon
+                  icon={<img src={git} className="object-cover" />}
+                  size={"wh"}
+                />
+              </li>
+            </ul>
+          </div>
+        </div>
+        <Button className="w-full rounded-full px-10 cursor-pointer text-xs focus:0 mt-3 bg-[#009E99]" onClick={()=>setEdit(true)}>
+          Edit
+        </Button>
+      </div>
+
+      {showEdit && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg">
+            <div className=" shadow-lg rounded-lg p-4 w-96 relative">
+              <Button variant={"ghost"} className="absolute top-2 right-2" onClick={()=>setEdit(false)}>
+                ✕
+              </Button>
+              <form className="font-centra">
+                <h3 className=" font-bold text-center text-black text-xl">
+                  Edit Profile
+                </h3>
+                <div className="p-4 ">
+                  <p className="font-medium text-base">Name</p>
+                  <Input type="text" placeholder="John" />
+                  <p className="font-medium text-base mt-4">Biography</p>
+                  <textarea
+                    placeholder="Write your biography here!"
+                    className="h-36 placeholder-[#ABA8A1] flex w-full rounded-md bg-[#F5FBFB] font-normal px-3 py-2 text-base placeholder:text-muted-foreground border border-transparent hover:border-[#009E99] outline-none focus:ring-0 focus:border-transparent disabled:cursor-not-allowed"
+                  />
+                  <Button
+                    type="submit"
+                    className="text-white py-2 rounded-lg bg-[#009E99] mt-4"
+                  >
+                    Save
+                  </Button>
+                  <div className="mt-4">
+                    <p className="font-medium text-base">Social Links</p>
+                    <ul className="relative w-full space-y-2">
+                      <li>
+                        <span className="absolute left-3 top-5 transform -translate-y-1/2 text-gray-400 text-xl">
+                          <Icon
+                            icon={<img src={vector} className="object-cover" />}
+                            size={"sm"}
+                          />
+                        </span>
+
+                        <Input
+                          type="text"
+                          placeholder="Not connected"
+                          className=" pl-10 pb-2 hover:border-[#009E99] placeholder:text-[#ABA8A1] placeholder:text-sm"
+                        />
+                      </li>
+                      <li>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl">
+                          <Icon
+                            icon={<img src={tele} className="object-cover" />}
+                            size={"sm"}
+                          />
+                        </span>
+
+                        <Input
+                          type="text"
+                          placeholder="Not connected"
+                          className=" pl-10 pb-2 hover:border-[#009E99] placeholder:text-[#ABA8A1] placeholder:text-sm "
+                        />
+                      </li>
+                      <li>
+                        <span className="absolute left-3 top-28 transform -translate-y-1/2 text-gray-400 text-xl">
+                          <Icon
+                            icon={<img src={vector} className="object-cover" />}
+                            size={"sm"}
+                          />
+                        </span>
+
+                        <Input
+                          type="text"
+                          placeholder="Not connected"
+                          className=" pl-10 pb-2 hover:border-[#009E99] placeholder:text-[#ABA8A1] placeholder:text-sm "
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <Button
+                    type="submit"
+                    className="w-full  text-[#00706E99] bg-[#D2E5E7] py-2 rounded-full mt-4 "
+                  >
+                    Save
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default Account;
