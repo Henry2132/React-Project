@@ -5,7 +5,14 @@ import Home from "./pages/home";
 
 const App = () => {
   return (
-    <LeftMenu/>
+    <div>
+      <Header />
+      <main>
+        <Home />
+      </main>
+      <Footer />
+      <LeftMenu/>
+    </div>
   );
 };
 
