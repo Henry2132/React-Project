@@ -15,11 +15,11 @@ const Profile = () => {
           <MenuSideBar />
         </section>
 
-        <div className="flex flex-row p-6 gap-6 min-w-0">
+        <div className="flex lg:flex-row flex-col p-6 gap-6 min-w-0">
           <section className="w-1/3 min-w-0">
             <Account />
           </section>
-          <section className="w-2/3 min-w-0 overflow-hidden">
+          <section className="lg:w-2/3 w-full min-w-0 overflow-hidden">
             <DashBoard />
           </section>
         </div>
