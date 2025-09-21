@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   const [showLogin, setLogin] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
-  const handleSubmit = ()=>{
+  const handleSubmit = () => {
     setIsDisabled(true);
-  }
+  };
   return (
     <>
       <div className="bg-white p-5  flex justify-between">
@@ -37,12 +38,12 @@ const Header = () => {
               <Input type="email" placeholder="Ox..." />
               <p className="font-medium text-base">Password</p>
               <Input type="password" placeholder="**********" />
-              <Button
-                type="submit" disabled={isDisabled} onClick={handleSubmit}
-                className={`w-full  text-white py-2 rounded-full ${isDisabled ? "bg-[#07c9c3]" : "bg-[#07c9c3]"}`}
+              <Link
+                to={"/profile"}
+                className="`w-full text-center  text-white py-1 rounded-full  bg-[#07c9c3] block "
               >
                 Sign
-              </Button>
+              </Link>
               <Button variant={"link"} className="ml-24 font-normal text-xs">
                 You haven't Account ?
               </Button>

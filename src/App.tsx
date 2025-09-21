@@ -5,9 +5,12 @@ import Footer from "./components/footer";
 
 import LeftMenu from "./components/left-menu";
 import Home from "./pages/home";
+import { createBrowserRouter } from "react-router-dom";
+
 
 const App = () => {
   return (
+     
     <div>
       <Header />
       <main>
