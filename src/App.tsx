@@ -1,8 +1,9 @@
-import { Home } from "lucide-react";
+
 import Header from "./components/header";
 import Profile from "./components/profile";
 import Footer from "./components/footer";
 import LeftMenu from "./components/left-menu";
+import Home from "./pages/home";
 
 const App = () => {
   return (

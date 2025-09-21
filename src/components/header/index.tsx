@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { Button } from "../ui/button";
+
 import { Input } from "../ui/input";
+import { Button } from "../Button";
+
+
 
 const Header = () => {
   const [showLogin, setLogin] = useState(false);
@@ -12,19 +15,20 @@ const Header = () => {
     <>
       <div className="bg-white p-5  flex justify-between">
         <a className="text-[#00706E] cursor-pointer mt-1">AVW3</a>
-        <Button
+        {/* <Button
           className="bg-[#009E99] rounded-full px-10 cursor-pointer text-xs focus:0"
           onClick={() => setLogin(true)}
         >
           Connect
-        </Button>
+        </Button> */}
+        <Button variant="connect"   onClick={() => setLogin(true)}>Sign</Button>
       </div>
       {showLogin && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 font-centra">
           <div className="bg-white rounded-lg shadow-lg p-4 w-96 relative">
             <Button
               onClick={() => setLogin(false)}
-              variant={"ghost"}
+             
               className="absolute top-2 right-2"
             >
               ✕
@@ -43,7 +47,7 @@ const Header = () => {
               >
                 Sign
               </Button>
-              <Button variant={"link"} className="ml-24 font-normal text-xs">
+              <Button variant="link" className="ml-24 font-normal text-xs">
                 You haven't Account ?
               </Button>
             </form>
