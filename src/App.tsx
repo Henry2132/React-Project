@@ -1,15 +1,20 @@
-import { Home } from "lucide-react";
+
 import Header from "./components/header";
 import Profile from "./components/profile";
 import Footer from "./components/footer";
+
 import LeftMenu from "./components/left-menu";
+import Home from "./pages/home";
+import { createBrowserRouter } from "react-router-dom";
+
 
 const App = () => {
   return (
+     
     <div>
       <Header />
       <main>
-        <Home />
+        <Home/>
       </main>
       <Footer />
     
