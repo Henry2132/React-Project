@@ -1,16 +1,14 @@
 import { useState } from "react";
 
-import { Input } from "../ui/input";
-import { Button } from "../Button";
-
-
+import { Button } from "../component/Button";
+import { Input } from "../component/Input";
 
 const Header = () => {
   const [showLogin, setLogin] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
-  const handleSubmit = ()=>{
+  const handleSubmit = () => {
     setIsDisabled(true);
-  }
+  };
   return (
     <>
       <div className="bg-white p-5  flex justify-between">
@@ -21,15 +19,16 @@ const Header = () => {
         >
           Connect
         </Button> */}
-        <Button variant="connect"   onClick={() => setLogin(true)}>Sign</Button>
+        <Button variant="connect" onClick={() => setLogin(true)}>
+          Sign
+        </Button>
       </div>
       {showLogin && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 font-centra">
           <div className="bg-white rounded-lg shadow-lg p-4 w-96 relative">
             <Button
               onClick={() => setLogin(false)}
-             
-              className="absolute top-2 right-2"
+              className="absolute top-2 right-2 px-8 pb-0"
             >
               ✕
             </Button>
@@ -42,12 +41,16 @@ const Header = () => {
               <p className="font-medium text-base">Password</p>
               <Input type="password" placeholder="**********" />
               <Button
-                type="submit" disabled={isDisabled} onClick={handleSubmit}
-                className={`w-full  text-white py-2 rounded-full ${isDisabled ? "bg-[#07c9c3]" : "bg-[#07c9c3]"}`}
+                type="submit"
+                disabled={isDisabled}
+                onClick={handleSubmit}
+                className={`w-full  text-white py-2 rounded-full ${
+                  isDisabled ? "bg-[#07c9c3]" : "bg-[#07c9c3]"
+                }`}
               >
                 Sign
               </Button>
-              <Button variant="link" className="ml-24 font-normal text-xs">
+              <Button variant="link" className="ml-20 font-normal text-xs">
                 You haven't Account ?
               </Button>
             </form>

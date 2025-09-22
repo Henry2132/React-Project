@@ -1,8 +1,9 @@
 import { useState } from "react";
 
 import homeImg from "../../images/BG1.png";
-import { Input } from "../../components/ui/input";
-import { Button } from "../../components/Button";
+
+import { Button } from "../../components/component/Button";
+import { Input } from "../../components/component/Input";
 const Home = () => {
   const [showRegister, setRegister] = useState(false);
   return (
@@ -36,7 +37,7 @@ const Home = () => {
             <h3 className=" font-bold text-center text-black text-xl">
               Sign in
             </h3>
-            <form className="space-y-4 ">
+            <form className="space-y-2 ">
               <p className="font-medium text-base">Wallet Address</p>
               <Input type="email" placeholder="Ox..." />
               <p className="font-medium text-base">Password</p>

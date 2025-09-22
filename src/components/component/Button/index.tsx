@@ -2,7 +2,7 @@ import React from "react";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "default" | "connect" | "secondary"| "link";
+  variant?: "default" | "connect" | "secondary" | "link";
   size?: "default";
 }
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -18,8 +18,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     } else if (variant === "secondary") {
       style +=
         "bg-white text-[#009E99] rounded-full shadow-sm hover:bg-secondary/80";
-    } else if ( variant === "link"){
-        style += "text-primary underline-offset-4 hover:underline";
+    } else if (variant === "link") {
+      style += "text-primary underline-offset-4 hover:underline";
     }
 
     if (size === "default") {
