@@ -3,24 +3,60 @@ import token from "../../images/Icon.png";
 import NFT from "../../images/nft.png";
 import X from "../../images/1709286297038_twitter.svg fill.png";
 import tele from "../../images/Tele.png";
+import { Button } from "../component/Button";
+import { Home } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 const LeftMenu = () => {
+  const [openToken, setToken] = useState(false);
   return (
     <div className="  h-screen w-52 bg-white z-50 flex flex-col ">
       <div className="p-5 border border-solid border-[#EBECEC] flex justify-center">
         <a className="text-[#00706E] cursor-pointer mt-1 text-center">AVW3</a>
       </div>
 
-      <div className="flex flex-col justify-between flex-grow px-5 py-6">
+      <div className="flex flex-col justify-between flex-grow px-5 py-6 font-centra mt-2">
         <ul className="space-y-2">
           <li>
-            <a className="flex items-center gap-2">
-              <Icon icon={<img src={token} className="object-cover" />} size={"wh"} />
-              Token
+            <a className="flex items-center gap-2 ">
+              <Icon
+                className="text-black text-base mb-1"
+                icon={<Home size={16} />}
+              />
+              Dashboard
             </a>
           </li>
           <li>
+            <Button
+              className="flex items-center gap-2 px-0"
+              size="token"
+              onClick={() => setToken(!openToken)}
+            >
+              <Icon
+                icon={<img src={token} className="object-cover " />}
+                size={"wh"}
+              />
+              Token
+            </Button>
+            {openToken && (
+              <div className="mt-2 bg-white border-l border-gray w-full ml-2">
+                <ul className="flex flex-col gap-4 ml-2 text-sm ">
+                  <li className="bg-[#009E99] text-center rounded-full w-28 h-8 p-2">
+                    <Link to={"tokencreator"}>Token Creator</Link>
+                  </li>
+                  <li className=" rounded-full w-28 h-8 p-2">Token List</li>
+                </ul>
+              </div>
+            )}
+          </li>
+
+          <li>
             <a className="flex items-center gap-2">
-              <Icon icon={<img src={NFT} className="object-cover" />} size={"wh"} />
+              <Icon
+                className="mb-1"
+                icon={<img src={NFT} className="object-cover" />}
+                size={"wh"}
+              />
               NFT
             </a>
           </li>
@@ -28,13 +64,19 @@ const LeftMenu = () => {
         <ul className="space-y-2">
           <li>
             <a className="flex items-center gap-2">
-              <Icon icon={<img src={X} className="object-cover" />}size={"wh"} />
+              <Icon
+                icon={<img src={X} className="object-cover mb-1" />}
+                size={"wh"}
+              />
               Twitter / X
             </a>
           </li>
           <li>
             <a className="flex items-center gap-2">
-              <Icon icon={<img src={tele} className="object-cover" />}size={"wh"} />
+              <Icon
+                icon={<img src={tele} className="object-cover mb-1" />}
+                size={"wh"}
+              />
               Telegram
             </a>
           </li>
