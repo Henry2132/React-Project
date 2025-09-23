@@ -5,10 +5,7 @@ import { Input } from "../component/Input";
 
 const Header = () => {
   const [showLogin, setLogin] = useState(false);
-  const [isDisabled, setIsDisabled] = useState(false);
-  const handleSubmit = () => {
-    setIsDisabled(true);
-  };
+
   return (
     <>
       <div className="bg-white p-5  flex justify-between">
