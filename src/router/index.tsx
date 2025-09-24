@@ -20,6 +20,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Profile /> },
       { path: "tokencreator", element: <TokenCreator/> },
+      { path: "tokenlist", element: <TokenCreator/> },
     ],
   },
 ]);
