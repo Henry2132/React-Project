@@ -44,7 +44,7 @@ const LeftMenu = () => {
                   <li className="bg-[#009E99] text-center rounded-full w-28 h-8 p-2">
                     <Link to={"tokencreator"}>Token Creator</Link>
                   </li>
-                  <li className=" rounded-full w-28 h-8 p-2">Token List</li>
+                  <li className=" rounded-full w-28 h-8 p-2"> <Link to={"tokenlist"}>Token List</Link></li>
                 </ul>
               </div>
             )}
