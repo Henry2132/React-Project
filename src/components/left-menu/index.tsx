@@ -10,7 +10,7 @@ import { Link } from "react-router-dom";
 const LeftMenu = () => {
   const [openToken, setToken] = useState(false);
   return (
-    <div className="  h-screen w-52 bg-white z-50 flex flex-col ">
+    <div className=" fixed h-screen w-52 bg-white z-50 flex flex-col ">
       <div className="p-5 border border-solid border-[#EBECEC] flex justify-center">
         <a className="text-[#00706E] cursor-pointer mt-1 text-center">AVW3</a>
       </div>
