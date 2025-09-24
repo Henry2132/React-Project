@@ -1,9 +1,10 @@
 import { createBrowserRouter } from "react-router-dom";
 import Profile from "../components/profile";
 import App from "../App";
-import LeftMenu from "../components/left-menu";
-import TokenCreator from "../components/component/token/tokencreator";
+
+
 import Layout from "../components/layout";
+import TokenCreator from "../components/token/tokencreator";
 
 export const router = createBrowserRouter([
   {
