@@ -5,11 +5,7 @@ import MenuSideBar from "../menu-sidebar";
 
 const Profile = () => {
   return (
-    <main className="flex flex-col flex-1 min-w-0">
-      <section>
-        <MenuSideBar />
-      </section>
-
+    <main className="mt-24">
       <div className="flex lg:flex-row flex-col p-6 gap-6 min-w-0">
         <section className="w-1/3 min-w-0">
           <Account />
