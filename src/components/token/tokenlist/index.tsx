@@ -87,7 +87,12 @@ const TokenList = () => {
                                 <p className="font-medium text-base text-left">
                                   Mint Fee
                                 </p>
-                                <Input type="number" placeholder="0.012" />
+                                <div className="relative">
+                                  <Input type="text" placeholder="0.012" />
+                                  <span className="absolute right-2 top-2 text-[#787575] font-normal">
+                                    ZKN
+                                  </span>
+                                </div>
                               </div>
 
                               <Button className="w-full p-4 !mt-4 rounded-full bg-[#009E99] text-white">
