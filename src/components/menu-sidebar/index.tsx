@@ -2,11 +2,22 @@ import { ChevronDown, LogOut, User } from "lucide-react";
 import ava from "../../images/image 175.png";
 import { useState } from "react";
 import { Button } from "../ui/button";
+import { useLocation } from "react-router-dom";
 const MenuSideBar = () => {
   const [newOpen, setOpen] = useState(false);
+  const location = useLocation();
+  const getTitle = () => {
+    if (location.pathname.includes("/tokencreator")) {
+      return "Token Creator";
+    }
+    if (location.pathname.includes("/tokenlist")) {
+      return "Token List";
+    }
+    return "Profile";
+  };
   return (
     <nav className="bg-white px-6 py-4 border-b shadow-sm h-[70px] flex flex-row justify-between">
-      <p className="text-2xl font-semibold">Profile</p>
+      <p className="text-2xl font-semibold">{getTitle()}</p>
       <div className="flex gap-3">
         <img src={ava} className="rounded-full object-cover h-10 w-10" />
         <div className="flex flex-row">
