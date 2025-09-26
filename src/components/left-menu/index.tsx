@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 const LeftMenu = () => {
   const [openToken, setToken] = useState(false);
+  const [openNFT, setNFT] = useState(false);
   return (
     <div className=" fixed h-screen w-52 bg-white z-50 flex flex-col ">
       <div className="p-5 border border-solid border-[#EBECEC] flex justify-center">
@@ -51,14 +52,24 @@ const LeftMenu = () => {
           </li>
 
           <li>
-            <a className="flex items-center gap-2">
+            <Button className="flex  gap-2 !px-0" size="token" onClick={()=>setNFT(!openNFT)}>
               <Icon
                 className="mb-1"
                 icon={<img src={NFT} className="object-cover" />}
                 size={"wh"}
               />
               NFT
-            </a>
+            </Button>
+             {openNFT && (
+              <div className="mt-2 bg-white border-l border-gray w-full ml-2">
+                <ul className="flex flex-col gap-4 ml-2 text-sm ">
+                  <li className="bg-[#009E99] text-center rounded-full w-28 h-8 p-2">
+                    <Link to={"nftcollection"}>NFT Collection</Link>
+                  </li>
+                  <li className=" rounded-full w-28 h-8 p-2"> <Link to={"nftlist"}>NFT</Link></li>
+                </ul>
+              </div>
+            )}
           </li>
         </ul>
         <ul className="space-y-2">

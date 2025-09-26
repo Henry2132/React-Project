@@ -2,10 +2,11 @@ import { createBrowserRouter } from "react-router-dom";
 import Profile from "../components/profile";
 import App from "../App";
 
-
 import Layout from "../components/layout";
 import TokenCreator from "../components/token/tokencreator";
-import TokenList from "../components/token/tokenlist";
+
+import NftCollection from "../components/component/nft/NftCollection";
+import NftList from "../components/component/nft/NftList";
 
 export const router = createBrowserRouter([
   {
@@ -21,8 +22,10 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Profile /> },
-      { path: "tokencreator", element: <TokenCreator/> },
-      { path: "tokenlist", element: <TokenList/> },
+      { path: "tokencreator", element: <TokenCreator /> },
+      { path: "tokenlist", element: <TokenCreator /> },
+      { path: "nftcollection", element: <NftCollection /> },
+      { path: "nftlist", element: <NftList /> },
     ],
   },
 ]);
