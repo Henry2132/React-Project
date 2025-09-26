@@ -6,6 +6,7 @@ import Layout from "../components/layout";
 import TokenCreator from "../components/token/tokencreator";
 
 import NftCollection from "../components/component/nft/NftCollection";
+import NftList from "../components/component/nft/NftList";
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
       { path: "tokencreator", element: <TokenCreator /> },
       { path: "tokenlist", element: <TokenCreator /> },
       { path: "nftcollection", element: <NftCollection /> },
+      { path: "nftlist", element: <NftList /> },
     ],
   },
 ]);
