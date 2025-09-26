@@ -37,10 +37,10 @@ const Header = () => {
               <p className="font-medium text-base">Wallet Address</p>
               <Input type="email" placeholder="Ox..." />
               <p className="font-medium text-base">Password</p>
-              <Input type="password" placeholder="**********" />
+              <Input type="password" placeholder="**********" className="pt-5"/>
               <Link
                 to={"/profile"}
-                className="w-full text-center  text-white py-1 rounded-full  bg-[#07c9c3] block"
+                className="w-full text-center text-white p-3 rounded-full  bg-[#009E99] block"
               >
                 Sign
               </Link>

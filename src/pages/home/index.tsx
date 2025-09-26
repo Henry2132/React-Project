@@ -30,7 +30,7 @@ const Home = () => {
             <Button
               onClick={() => setRegister(false)}
            
-              className="absolute top-2 right-2 pt-2 pb-0 pl-6"
+              className="absolute top-2 -right-6 pt-2 pb-0 pl-6"
             >
               ✕
             </Button>
