@@ -24,7 +24,8 @@ export const router = createBrowserRouter([
       { index: true, element: <Profile /> },
       { path: "tokencreator", element: <TokenCreator /> },
       { path: "tokenlist", element: <TokenCreator /> },
-      { path: "nftcollection", element: <NftList /> },
+      { path: "nftcollection", element: <NftCollection /> },
+      { path: "nftlist", element: <NftList /> },
     ],
   },
 ]);
