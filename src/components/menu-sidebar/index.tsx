@@ -6,19 +6,23 @@ import { useLocation } from "react-router-dom";
 const MenuSideBar = () => {
   const [newOpen, setOpen] = useState(false);
   const location = useLocation();
-  const getTitle = () => {
-    if (location.pathname.includes("/tokencreator")) {
-      return "Token Creator";
-    }
-    else if (location.pathname.includes("/tokenlist")) {
-      return "Token List";
-    }else if(location.pathname.includes("/nftcollection")){
-      return "NFT Creator"
-    }else if(location.pathname.includes("/nftlist")){
-      return "NFT List"
-    }else{
 
-      return "Profile";
+  const getTitle = () => {
+    switch (true) {
+      case location.pathname.includes("/tokencreator"):
+        return "Token Creator";
+
+      case location.pathname.includes("/tokenlist"):
+        return "Token List";
+
+      case location.pathname.includes("/nftcollection"):
+        return "NFT Creator";
+
+      case location.pathname.includes("/nftlist"):
+        return "NFT List";
+
+      default:
+        return "Profile";
     }
   };
   return (
