@@ -5,6 +5,7 @@ import App from "../App";
 
 import Layout from "../components/layout";
 import TokenCreator from "../components/token/tokencreator";
+import TokenList from "../components/token/tokenlist";
 
 export const router = createBrowserRouter([
   {
@@ -21,7 +22,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Profile /> },
       { path: "tokencreator", element: <TokenCreator/> },
-      { path: "tokenlist", element: <TokenCreator/> },
+      { path: "tokenlist", element: <TokenList/> },
     ],
   },
 ]);
