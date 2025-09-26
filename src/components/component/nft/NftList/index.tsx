@@ -9,7 +9,7 @@ const NftList = () => {
   const nftList = [1, 2, 3];
   const [openMint, setMint] = useState(false);
   return (
-    <div className="m-4 ml-14  w-full">
+    <div className="m-24 p-6">
       <div className="bg-white rounded-lg p-6 flex flex-row justify-between font-medium">
         <span>NFT</span>
         <ul className="flex flex-row gap-24 text-[#787575]">
@@ -44,11 +44,11 @@ const NftList = () => {
               </div>
               <div className="flex flex-row font-medium text-base">
                 <ul className="flex flex-row gap-16">
-                  <li className="mr-10">100%</li>
-                  <li className="mt-2">
+                  <li className="mr-10 mt-4">100%</li>
+                  <li className="mt-6">
                     <div className="rounded-lg w-40 h-2 bg-[#009E99]"></div>
                   </li>
-                  <li>
+                  <li className="mt-2">
                     <Button
                       onClick={() => setMint(true)}
                       className="border-[#009E99] border rounded-full px-6 text-[#009E99]"
