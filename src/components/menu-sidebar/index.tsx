@@ -10,10 +10,16 @@ const MenuSideBar = () => {
     if (location.pathname.includes("/tokencreator")) {
       return "Token Creator";
     }
-    if (location.pathname.includes("/tokenlist")) {
+    else if (location.pathname.includes("/tokenlist")) {
       return "Token List";
+    }else if(location.pathname.includes("/nftcollection")){
+      return "NFT Creator"
+    }else if(location.pathname.includes("/nftlist")){
+      return "NFT List"
+    }else{
+
+      return "Profile";
     }
-    return "Profile";
   };
   return (
     <nav className="bg-white px-6 py-4 border-b shadow-sm h-[70px] flex flex-row justify-between">

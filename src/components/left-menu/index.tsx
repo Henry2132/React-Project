@@ -13,7 +13,7 @@ const LeftMenu = () => {
   return (
     <div className=" fixed h-screen w-52 bg-white z-50 flex flex-col ">
       <div className="p-5 border border-solid border-[#EBECEC] flex justify-center">
-        <a className="text-[#00706E] cursor-pointer mt-1 text-center">AVW3</a>
+        <Link className="text-[#00706E] cursor-pointer mt-1 text-center" to={"/profile"}>AVW3</Link>
       </div>
 
       <div className="flex flex-col justify-between flex-grow px-5 py-6 font-centra mt-2">
