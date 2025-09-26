@@ -68,13 +68,12 @@ const NftList = () => {
                             Sign in
                           </h3>
                           <form className="space-y-2 mt-2 ">
-                            <div>
+                            <div className="relative">
                               <Input
                                 type="file"
-                                className="!border-2 !border-dashed !border-[#EBECEC] !bg-transparent rounded-lg h-32 w-full file:hidden cursor-pointer "
+                                className="opacity-0 absolute inset-0 w-full h-full cursor-pointer file:hidden"
                               />
-
-                              <div className="text-center -mt-24 pointer-events-none flex items-center flex-col">
+                              <div className="border-2 border-dashed border-[#EBECEC] rounded-lg h-32 flex flex-col items-center justify-center text-center pointer-events-none">
                                 <Icon icon={<Upload />} />
                                 <p className="text-sm font-medium text-[#787575]">
                                   Drag and drop here to upload
@@ -84,7 +83,8 @@ const NftList = () => {
                                 </p>
                               </div>
                             </div>
-                            <div className="!mt-12">
+
+                            <div className="!mt-4">
                               <label className="block font-medium text-base">
                                 Mint Fee
                               </label>
