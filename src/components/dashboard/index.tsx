@@ -4,6 +4,7 @@ import { Copy } from "lucide-react";
 import { Icon } from "../ui/icon";
 
 const DashBoard = () => {
+  const listProfile = [1,2,3];
   return (
     <div className="flex flex-col gap-2 font-centra">
       <div className="flex gap-2">
@@ -18,7 +19,7 @@ const DashBoard = () => {
       </div>
       <div className="bg-white rounded-lg p-5">
         <div className="mb-4">
-          <Button className="mr-1 text-[#787575] bg-transparent border-0 shadow-none hover:bg-[#F5FBFB]">
+          <Button className="mr-1 text-[#787575] bg-transparent pl-0 border-0 shadow-none hover:bg-[#F5FBFB]">
             Token
           </Button>
           <Button className="text-[#787575] bg-transparent shadow-none hover:bg-[#F5FBFB]">
@@ -33,7 +34,7 @@ const DashBoard = () => {
           </div>
         </div>
         <ul className="space-y-4">
-          {[1, 2, 3].map((i) => (
+          {listProfile.map((i) => (
             <li
               key={i}
               className="flex items-center justify-between border-b pb-4"
