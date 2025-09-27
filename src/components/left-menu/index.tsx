@@ -10,10 +10,38 @@ import { Link } from "react-router-dom";
 const LeftMenu = () => {
   const [openToken, setToken] = useState(false);
   const [openNFT, setNFT] = useState(false);
+  const [active, setActive] = useState("");
+  const tokenList = [
+    {
+      name: "Token Creator",
+      path: "tokencreator",
+    },
+    {
+      name: "Token List",
+      path: "tokenlist",
+    },
+  ];
+  const nftLinks = [
+    {
+      name: "NFT Collection",
+      path: "nftcollection",
+    },
+    {
+      name: "NFT",
+      path: "nftlist",
+    },
+  ];
+
   return (
     <div className=" fixed h-screen w-52 bg-white z-50 flex flex-col ">
       <div className="p-5 border border-solid border-[#EBECEC] flex justify-center">
-        <Link className="text-[#00706E] cursor-pointer mt-1 text-center" to={"/profile"}>AVW3</Link>
+        <Link
+          className="text-[#00706E] cursor-pointer mt-1 text-center"
+          to={"/profile"}
+          onClick={() => setActive("")}
+        >
+          AVW3
+        </Link>
       </div>
 
       <div className="flex flex-col justify-between flex-grow px-5 py-6 font-centra mt-2">
@@ -42,17 +70,33 @@ const LeftMenu = () => {
             {openToken && (
               <div className="mt-2 bg-white border-l border-gray w-full ml-2">
                 <ul className="flex flex-col gap-4 ml-2 text-sm ">
-                  <li className="bg-[#009E99] text-center rounded-full w-28 h-8 p-2">
-                    <Link to={"tokencreator"}>Token Creator</Link>
+                  <li>
+                    {tokenList.map((item) => (
+                      <Link
+                        to={item.path}
+                        key={item.name}
+                        className={`flex flex-col rounded-full mb-1 w-28 h-8 p-2 ${
+                          active === item.name
+                            ? "bg-[#009E99]"
+                            : "bg-transparent"
+                        }`}
+                        onClick={() => setActive(item.name)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
                   </li>
-                  <li className=" rounded-full w-28 h-8 p-2"> <Link to={"tokenlist"}>Token List</Link></li>
                 </ul>
               </div>
             )}
           </li>
 
           <li>
-            <Button className="flex  gap-2 !px-0" size="token" onClick={()=>setNFT(!openNFT)}>
+            <Button
+              className="flex  gap-2 !px-0"
+              size="token"
+              onClick={() => setNFT(!openNFT)}
+            >
               <Icon
                 className="mb-1"
                 icon={<img src={NFT} className="object-cover" />}
@@ -60,13 +104,25 @@ const LeftMenu = () => {
               />
               NFT
             </Button>
-             {openNFT && (
+            {openNFT && (
               <div className="mt-2 bg-white border-l border-gray w-full ml-2">
                 <ul className="flex flex-col gap-4 ml-2 text-sm ">
-                  <li className="bg-[#009E99] text-center rounded-full w-28 h-8 p-2">
-                    <Link to={"nftcollection"}>NFT Collection</Link>
+                  <li>
+                    {nftLinks.map((item) => (
+                      <Link
+                        to={item.path}
+                        key={item.name}
+                        className={`flex flex-col rounded-full mb-1 w-28 h-8 p-2 ${
+                          active === item.name
+                            ? "bg-[#009E99]"
+                            : "bg-transparent"
+                        }`}
+                        onClick={() => setActive(item.name)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
                   </li>
-                  <li className=" rounded-full w-28 h-8 p-2"> <Link to={"nftlist"}>NFT</Link></li>
                 </ul>
               </div>
             )}
