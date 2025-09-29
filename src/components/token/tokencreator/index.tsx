@@ -100,22 +100,24 @@ const TokenCreator = () => {
                 <span className="text-[#FF3333]">*</span>
                 <label className="block font-medium text-base">Image</label>
               </div>
-              <div>
+              <>
                 <Input
                   type="file"
-                  className="!border-2 !border-dashed !border-[#EBECEC] !bg-transparent rounded-lg h-32 w-full file:hidden cursor-pointer "
+                  className="absolute opacity-0 -z-1 !bg-transparent rounded-lg h-32 w-full file:hidden cursor-pointer "
                 />
 
-                <div className="text-center -mt-24 pointer-events-none flex items-center flex-col">
-                  <Icon icon={<Upload />} />
-                  <p className="text-sm font-medium text-[#787575]">
-                    Drag and drop here to upload
-                  </p>
-                  <p className="text-xs text-[#787575] font-normal">
-                    png, .jpg, 1000x1000px
-                  </p>
+                <div className="text-center -mt-24 h-32 pointer-events-none rounded-lg  !border-2 !border-dashed !border-[#EBECEC]">
+                  <div className="flex items-center flex-col p-6">
+                    <Icon icon={<Upload />} />
+                    <p className="text-sm font-medium text-[#787575]">
+                      Drag and drop here to upload
+                    </p>
+                    <p className="text-xs text-[#787575] font-normal">
+                      png, .jpg, 1000x1000px
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </>
             </div>
             <div>
               <div className="flex flex-row justify-between">
