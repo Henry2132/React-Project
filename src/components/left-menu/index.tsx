@@ -1,6 +1,6 @@
 
 import { Button } from "../component/Button";
-import { Home, MenuIcon } from "lucide-react";
+import { MenuIcon } from "lucide-react";
 import { useState } from "react";
 
 import LeftMenuLists from "../component/left-menu-lists";
