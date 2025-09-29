@@ -13,7 +13,7 @@ const Icon = React.forwardRef<HTMLDivElement,IconProps>(({variant="default",size
    }else if(size === "xl"){
     style += "text-2xl";
    }else{
-    style += "h-4 w-4"
+    style += "h-4 w-4 "
    }
    if(className){
     style += `${className}`
