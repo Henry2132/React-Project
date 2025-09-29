@@ -69,7 +69,7 @@ const Account = () => {
                 <h3 className=" font-bold text-center text-black text-xl">
                   Edit Profile
                 </h3>
-                <div className="p-4 ">
+                <div className="p-4">
                   <p className="font-medium text-base">Name</p>
                   <Input type="text" placeholder="John" />
                   <p className="font-medium text-base mt-4">Biography</p>
