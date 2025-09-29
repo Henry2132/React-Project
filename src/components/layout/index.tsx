@@ -5,11 +5,10 @@ import MenuSideBar from "../menu-sidebar";
 const Layout = () => {
   return (
     <div className="bg-[#F5F5F5] min-h-screen flex">
-      <div>
-        <aside className="w-52 bg-white shadow-md">
-          <LeftMenu />
-        </aside>
-      </div>
+      <aside className="w-52 bg-white shadow-md">
+        <LeftMenu />
+      </aside>
+
       <div className="flex flex-col flex-1 min-w-0">
         <section className="fixed w-5/6 z-50">
           <MenuSideBar />
