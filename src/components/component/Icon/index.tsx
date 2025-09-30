@@ -7,19 +7,19 @@ export interface IconProps extends React.HTMLAttributes<HTMLDivElement>{
 }
 
 const Icon = React.forwardRef<HTMLDivElement,IconProps>(({variant="default",size="sm",className="",icon,...props},ref)=>{
-   let style = "text-[#787575] ";
+   const style = ["text-[#787575]"];
    if(size === "sm"){
-    style += "text-sm";
+    style.push("text-sm");
    }else if(size === "xl"){
-    style += "text-2xl";
+    style.push("text-2xl");
    }else{
-    style += "h-4 w-4"
+    style.push("h-4 w-4");
    }
    if(className){
-    style += `${className}`
+    style.push(`${className}`);
    }
    
-   return <div ref={ref} className={style} {...props}>
+   return <div ref={ref} className={style.join(" ")} {...props}>
     {icon}
     </div>
 })
