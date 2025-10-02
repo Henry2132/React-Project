@@ -1,11 +1,11 @@
-import { Link } from "react-router-dom";
 import { Button } from "../component/Button";
 import { Input } from "../component/Input";
 import { useState } from "react";
 import { SignUp } from "../../interface/singup";
 import { signUpServices } from "../../services/auth/auth.service";
 import { useForm } from "react-hook-form";
-
+import { basicSchema } from "../../schema";
+import { yupResolver } from "@hookform/resolvers/yup";
 const SignUpPage = () => {
   const [signupData, setSignUpData] = useState<SignUp>({
     walletAddress: "",
@@ -16,13 +16,15 @@ const SignUpPage = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<SignUp>({defaultValues:{
-    walletAddress: "",
-    password: "",
-    confirmPassword: "",
-  }});
+  } = useForm<SignUp>({
+    defaultValues: {
+      walletAddress: "",
+      password: "",
+      confirmPassword: "",
+    },resolver : yupResolver(basicSchema)
+  });
 
-  const handleSignUp = async (signup :SignUp) => {
+  const handleSignUp = async (signup: SignUp) => {
     const signupDetail: SignUp = {
       walletAddress: signup.walletAddress,
       password: signup.password,
@@ -42,47 +44,31 @@ const SignUpPage = () => {
         <Input
           type="text"
           placeholder="Ox..."
-          
-          {...register("walletAddress", {
-            required: "Please enter wallet address.",
-            maxLength: {
-              value: 30,
-              message: "Maximum 30 characters.",
-            },
-          })}
+          {...register("walletAddress")}
           value={signupData.walletAddress}
           onChange={(e) =>
             setSignUpData({ ...signupData, walletAddress: e.target.value })
           }
         />
-        <p className="text-red-400">
-          {errors.walletAddress?.message}
-        </p>
+        <p className="text-red-400">{errors.walletAddress?.message}</p>
         <p className="font-medium text-base">Password</p>
         <Input
           type="password"
           placeholder="**********"
-          {...register("password", {
-            required: "Please enter password.",minLength:{
-              value : 6,
-              message :"At least 6 characters."
-            }
-          })}
+          {...register("password")}
           value={signupData.password}
           onChange={(e) =>
             setSignUpData({ ...signupData, password: e.target.value })
           }
         />
-          <span className="text-red-400">
+        <span className="text-red-400">
           {errors.password?.message?.toString()}
         </span>
         <p className="font-medium text-base">Confirm Password</p>
         <Input
           type="password"
           placeholder="**********"
-          {...register("confirmPassword", {
-            required: "Please confirm passworrd.",
-          })}
+          {...register("confirmPassword")}
           value={signupData.confirmPassword}
           onChange={(e) =>
             setSignUpData({ ...signupData, confirmPassword: e.target.value })
