@@ -1,8 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "../component/Button";
-import { Input } from "../component/Input";
-import { Link } from "react-router-dom";
+import SignInPage from "../sign-in";
 
 const Header = () => {
   const [showLogin, setLogin] = useState(false);
@@ -11,12 +10,6 @@ const Header = () => {
     <>
       <div className="bg-white p-5  flex justify-between">
         <a className="text-[#00706E] cursor-pointer mt-1">AVW3</a>
-        {/* <Button
-          className="bg-[#009E99] rounded-full px-10 cursor-pointer text-xs focus:0"
-          onClick={() => setLogin(true)}
-        >
-          Connect
-        </Button> */}
         <Button variant="connect" onClick={() => setLogin(true)}>
           Sign
         </Button>
@@ -30,24 +23,7 @@ const Header = () => {
             >
               ✕
             </Button>
-            <h3 className=" font-bold text-center text-black text-xl">
-              Sign in
-            </h3>
-            <form className="space-y-4 ">
-              <p className="font-medium text-base">Wallet Address</p>
-              <Input type="email" placeholder="Ox..." />
-              <p className="font-medium text-base">Password</p>
-              <Input type="password" placeholder="**********" className="pt-5"/>
-              <Link
-                to={"/profile"}
-                className="w-full text-center text-white p-3 rounded-full  bg-[#009E99] block"
-              >
-                Sign
-              </Link>
-              <Button variant="link" className="ml-20 font-normal text-xs">
-                You haven't Account ?
-              </Button>
-            </form>
+            <SignInPage />
           </div>
         </div>
       )}
