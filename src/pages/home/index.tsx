@@ -5,6 +5,7 @@ import homeImg from "../../images/BG1.png";
 import { Button } from "../../components/component/Button";
 
 import SignUpPage from "../../components/sign-up";
+import { ToastContainer } from "react-toastify"
 const Home = () => {
   const [showRegister, setRegister] = useState(false);
   return (
@@ -31,6 +32,7 @@ const Home = () => {
             >
               ✕
             </Button>
+               <ToastContainer/>
             <SignUpPage />
           </div>
         </div>
