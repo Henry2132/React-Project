@@ -6,6 +6,8 @@ import { signUpServices } from "../../services/auth/auth.service";
 import { useForm } from "react-hook-form";
 import { basicSchema } from "../../schema";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { toast } from "react-toastify";
+
 const SignUpPage = () => {
   const [signupData, setSignUpData] = useState<SignUp>({
     walletAddress: "",
@@ -16,12 +18,15 @@ const SignUpPage = () => {
     register,
     handleSubmit,
     formState: { errors },
+    reset,
+    setError,
   } = useForm<SignUp>({
     defaultValues: {
       walletAddress: "",
       password: "",
       confirmPassword: "",
-    },resolver : yupResolver(basicSchema)
+    },
+    resolver: yupResolver(basicSchema),
   });
 
   const handleSignUp = async (signup: SignUp) => {
@@ -31,9 +36,21 @@ const SignUpPage = () => {
     };
     try {
       const res = await signUpServices(signupDetail);
+      await new Promise((relsove) => setTimeout(relsove, 1000));
+      toast.success("Registration successful!");
+      reset();
       console.log("Sign-up successfull", res);
-    } catch (error) {
-      console.log("Sing up error :", error);
+    } catch (error: any) {
+      if (
+        error.response?.data?.message === "Wallet address already registered."
+      ) {
+        setError("walletAddress", {
+          type: "manual",
+          message: "Account already exitss",
+        });
+      } else {
+        console.log("Sing up error :", error);
+      }
     }
   };
   return (
@@ -50,7 +67,9 @@ const SignUpPage = () => {
             setSignUpData({ ...signupData, walletAddress: e.target.value })
           }
         />
-        <p className="text-red-400">{errors.walletAddress?.message}</p>
+        <span className="text-red-400 text-xs">
+          {errors.walletAddress?.message}
+        </span>
         <p className="font-medium text-base">Password</p>
         <Input
           type="password"
@@ -61,7 +80,7 @@ const SignUpPage = () => {
             setSignUpData({ ...signupData, password: e.target.value })
           }
         />
-        <span className="text-red-400">
+        <span className="text-red-400 text-xs">
           {errors.password?.message?.toString()}
         </span>
         <p className="font-medium text-base">Confirm Password</p>
@@ -74,7 +93,9 @@ const SignUpPage = () => {
             setSignUpData({ ...signupData, confirmPassword: e.target.value })
           }
         />
-        <span className="text-red-400">{errors.confirmPassword?.message}</span>
+        <span className="text-red-400 text-xs">
+          {errors.confirmPassword?.message}
+        </span>
         <Button
           type="submit"
           className={`w-full text-white py-2 !mt-4 rounded-full bg-[#009E99]`}
