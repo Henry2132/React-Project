@@ -9,6 +9,7 @@ import NftCollection from "../components/component/nft/NftCollection";
 import NftList from "../components/component/nft/NftList";
 import TokenList from "../components/token/tokenlist";
 import ProtectRoutesSignIn from "./ProtectRoutesSignIn";
+import ProtectRoutesLogout from "./ProtectRoutesLogout";
 
 export const router = createBrowserRouter([
   {
@@ -29,7 +30,11 @@ export const router = createBrowserRouter([
   },
   {
     path: "/profile",
-    element: <Layout />,
+    element: (
+      <ProtectRoutesLogout>
+        <Layout />
+      </ProtectRoutesLogout>
+    ),
     children: [
       { index: true, element: <Profile /> },
       { path: "tokencreator", element: <TokenCreator /> },
