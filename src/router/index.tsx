@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 import Profile from "../components/profile";
 import App from "../App";
 
@@ -8,11 +8,20 @@ import TokenCreator from "../components/token/tokencreator";
 import NftCollection from "../components/component/nft/NftCollection";
 import NftList from "../components/component/nft/NftList";
 import TokenList from "../components/token/tokenlist";
+import ProtectRoutesSignIn from "./ProtectRoutesSignIn";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />,
+    element: <Navigate to={"/home"} />,
+  },
+  {
+    path: "/home",
+    element: (
+      <ProtectRoutesSignIn>
+        <App />
+      </ProtectRoutesSignIn>
+    ),
   },
   {
     path: "/profile",
