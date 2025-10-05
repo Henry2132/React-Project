@@ -6,22 +6,22 @@ import git from "../../images/git.png";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { useEffect, useState } from "react";
-import { getProfile } from "../../services/profile/profile.service";
+
 const Account = () => {
   const [showEdit, setEdit] = useState(false);
   const [walletAddress, setWalletAddress] = useState("");
-  useEffect(() => {
-    const displayProfile = async () => {
-      try {
-        const res = await getProfile();
-        setWalletAddress(res.data.data.walletAddress);
-        console.log("Get profile success:", res);
-      } catch (error) {
-        console.log("error get:", error);
-      }
-    };
-    displayProfile();
-  }, []);
+  // useEffect(() => {
+  //   const displayProfile = async () => {
+  //     try {
+  //       const res = await getProfile();
+  //       setWalletAddress(res.data.walletAddress);
+  //       console.log("Get profile success:", res);
+  //     } catch (error) {
+  //       console.log("error get:", error);
+  //     }
+  //   };
+  //   displayProfile();
+  // }, []);
   return (
     <>
       <div className="bg-white rounded-lg  w-80 p-6">
