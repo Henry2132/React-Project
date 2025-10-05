@@ -29,7 +29,7 @@ const SignInPage = () => {
     const { ...signin } = signInData;
     try {
       const res = await signUpServices(signin);
-      localStorage.setItem("token", res.token)
+      localStorage.setItem("token", res.data);
       navigate("/profile"), { replace: true };
       console.log("Sign in Successfull !", res);
     } catch (error: any) {
