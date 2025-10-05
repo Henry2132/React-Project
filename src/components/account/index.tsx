@@ -5,16 +5,30 @@ import tele from "../../images/Tele.png";
 import git from "../../images/git.png";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getProfile } from "../../services/profile/profile.service";
 const Account = () => {
   const [showEdit, setEdit] = useState(false);
+  const [walletAddress, setWalletAddress] = useState("");
+  useEffect(() => {
+    const displayProfile = async () => {
+      try {
+        const res = await getProfile();
+        setWalletAddress(res.data.data.walletAddress);
+        console.log("Get profile success:", res);
+      } catch (error) {
+        console.log("error get:", error);
+      }
+    };
+    displayProfile();
+  }, []);
   return (
     <>
       <div className="bg-white rounded-lg  w-80 p-6">
         <div className="flex gap-3">
           <img src={frame} />
           <div>
-            <p className=" text-base text-black">John</p>
+            <p className=" text-base text-black">{walletAddress}</p>
             <span className="text-[#787575] font-semibold text-sm">
               0x4aq...gfr6j5lda
             </span>
@@ -53,7 +67,10 @@ const Account = () => {
             </ul>
           </div>
         </div>
-        <Button className="w-full rounded-full px-10 cursor-pointer text-xs focus:0 mt-3 bg-[#009E99]" onClick={()=>setEdit(true)}>
+        <Button
+          className="w-full rounded-full px-10 cursor-pointer text-xs focus:0 mt-3 bg-[#009E99]"
+          onClick={() => setEdit(true)}
+        >
           Edit
         </Button>
       </div>
@@ -62,7 +79,11 @@ const Account = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg">
             <div className=" shadow-lg rounded-lg p-4 w-96 relative">
-              <Button variant={"ghost"} className="absolute top-2 right-2" onClick={()=>setEdit(false)}>
+              <Button
+                variant={"ghost"}
+                className="absolute top-2 right-2"
+                onClick={() => setEdit(false)}
+              >
                 ✕
               </Button>
               <form className="font-centra">
