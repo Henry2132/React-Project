@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Input } from "../../component/Input";
 import tele from "../../../images/telegram.png";
 import group from "../../../images/Group.png";
@@ -7,8 +7,10 @@ import discord from "../../../images/discord.png";
 import { Icon } from "../../component/Icon";
 import { Button } from "../../component/Button";
 import { Upload } from "lucide-react";
+import Token from "../../../interface/token";
 
 const TokenCreator = () => {
+  const [tokenData,setTokenData]= useState<Token>();
   return (
     <div className="p-6 pb-0 m-24">
       <div className="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow space-y-6 font-satoshi ">
