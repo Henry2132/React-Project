@@ -8,4 +8,5 @@ export default interface Token {
   telegramUrl: string;
   discordUrl: string;
   xUrl: string;
+  image?:FileList
 }
