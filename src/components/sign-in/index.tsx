@@ -4,7 +4,7 @@ import { Button } from "../component/Button";
 import { useState } from "react";
 import { SignIn } from "../../interface/signin";
 import { useForm } from "react-hook-form";
-import { signUpServices } from "../../services/auth/auth.service";
+import { signInServices, signUpServices } from "../../services/auth/auth.service";
 
 
 const SignInPage = () => {
@@ -28,7 +28,7 @@ const SignInPage = () => {
   const handleSignIn = async () => {
     const { ...signin } = signInData;
     try {
-      const res = await signUpServices(signin);
+      const res = await signInServices(signin);
       localStorage.setItem("token", res.data);
       navigate("/profile"), { replace: true };
       console.log("Sign in Successfull !", res);
