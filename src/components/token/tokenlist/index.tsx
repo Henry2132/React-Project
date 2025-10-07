@@ -1,16 +1,18 @@
-import { Copy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy } from "lucide-react";
 import { Icon } from "../../component/Icon";
 import { Button } from "../../component/Button";
 import { useEffect, useState } from "react";
 import { Input } from "../../component/Input";
-import { getTokenList } from "../../../services/profile/profile.service";
-import { TokenListDetails } from "../../../interface/tokenlist";
 
+import { TokenListDetails } from "../../../interface/tokenlist";
+import { getTokenList } from "../../../services/token/token.service";
 
 const TokenList = () => {
   const [openMint, setMint] = useState(false);
+  const [openPopUp, setPopUp] = useState<TokenListDetails | null>(null);
   const [tokenList, setListTokenData] = useState<TokenListDetails[]>([]);
   const imgLink = "http://localhost:5035";
+
   useEffect(() => {
     const displayTokenList = async () => {
       try {
@@ -23,6 +25,7 @@ const TokenList = () => {
     };
     displayTokenList();
   }, []);
+
   return (
     <div className="p-6 w-full flex flex-col mt-20">
       <div className="p-6">
@@ -44,11 +47,53 @@ const TokenList = () => {
               >
                 <div className="flex items-center gap-4">
                   <div className=" flex items-center justify-center text-xl">
-                    <img
-                      src={`${imgLink}${token.image}`}
-                      alt="cat"
-                      className="w-12 h-12 rounded-full object-cover"
-                    />
+                    <Button onClick={() => setPopUp(token)}>
+                      <img
+                        src={`${imgLink}${token.image}`}
+                        alt="cat"
+                        className="w-12 h-12 rounded-full object-cover"
+                      />
+                    </Button>
+                    {openPopUp && (
+                      <div className="fixed inset-0 bg-black bg-opacity-20 flex items-center justify-center z-50 font-centra">
+                        <div className="bg-white rounded-lg shadow-lg p-4 w-96 relative">
+                          <Button
+                            onClick={() => setPopUp(null)}
+                            className="absolute top-2 -right-0.5 px-8 pb-0"
+                          >
+                            ✕
+                          </Button>
+                          <h3 className=" font-bold text-center text-black text-xl mb-2">
+                            {openPopUp.name.toUpperCase()} Token
+                          </h3>
+                          <form className="space-y-2 text-black">
+                            <div>
+                              <p className="font-medium text-base text-left">
+                                Name
+                              </p>
+                              <Input
+                                type="text"
+                                placeholder="10"
+                                value={openPopUp.name}
+                                disabled
+                              />
+                            </div>
+                            <div>
+                              <p className="font-medium text-base text-left">
+                                Balance
+                              </p>
+
+                              <Input
+                                type="text"
+                                placeholder="0.012"
+                                value={openPopUp.symbol}
+                                disabled
+                              />
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <div className="flex gap-2">
@@ -82,7 +127,7 @@ const TokenList = () => {
                         Mint
                       </Button>
                       {openMint && (
-                        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50 font-centra">
+                        <div className="fixed inset-0 bg-black bg-opacity-20 flex items-center justify-center z-50 font-centra">
                           <div className="bg-white rounded-lg shadow-lg p-4 w-96 relative">
                             <Button
                               onClick={() => setMint(false)}
@@ -125,6 +170,15 @@ const TokenList = () => {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="flex gap-2 mt-4">
+          <button className="px-3 py-1 border rounded bg-white">
+            <ArrowLeft />
+          </button>
+          <span>Page</span>
+          <button className="px-3 py-1 border rounded bg-white">
+            <ArrowRight />
+          </button>
         </div>
       </div>
     </div>
