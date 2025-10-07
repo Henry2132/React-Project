@@ -9,9 +9,10 @@ import { Button } from "../../component/Button";
 import { Upload } from "lucide-react";
 import Token from "../../../interface/token";
 import { useForm } from "react-hook-form";
-import { createToken } from "../../../services/token/token.service";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { basicSchemaToken } from "../../../schema";
+import createToken from "../../../services/token/token.service";
+import { useNavigate } from "react-router-dom";
 
 const TokenCreator = () => {
   const [tokenData, setTokenData] = useState<Token>({
@@ -26,10 +27,14 @@ const TokenCreator = () => {
     xUrl: "",
   });
   const [image, setImage] = useState<File | null>(null);
+  const [error, setErrors] = useState("");
+  const navigate = useNavigate();
   const {
     register,
     formState: { errors },
     handleSubmit,
+    setError,
+    reset,
   } = useForm<Token>({
     defaultValues: {
       name: "",
@@ -45,19 +50,35 @@ const TokenCreator = () => {
     resolver: yupResolver(basicSchemaToken),
   });
   const addToken = async () => {
+    if (!image) {
+      setErrors("Please choosen image");
+      return;
+    }
     const { ...token } = tokenData;
     const formData = new FormData();
     Object.entries(token).forEach(([Key, value]) => {
       formData.append(Key, value.toString());
     });
-    if (image) {
-      formData.append("image", image);
-    }
+
+    formData.append("image", image);
+    console.log(image);
+
     try {
       const res = await createToken(formData);
+      reset();
+      navigate("/profile");
       console.log("Add token success", res);
-    } catch (error) {
-      console.log("error post:", error);
+    } catch (error: any) {
+      if (
+        error.response?.data?.message === "Decimals must be between 1 and 18."
+      ) {
+        setError("decimals", {
+          type: "manual",
+          message: "Decimals must be between 1 and 18.",
+        });
+      } else {
+        console.log("error post:", error);
+      }
     }
   };
   return (
@@ -90,9 +111,12 @@ const TokenCreator = () => {
                   setTokenData({ ...tokenData, name: e.target.value })
                 }
               />
-              <p className="text-xs text-[#787575] mt-1">
+              <p className={`text-xs  mt-1 ${errors.name?.message ?  'text-red-400':'text-[#787575]'}`}>
                 Max 32 characters in your name
               </p>
+            <span className="text-red-400 text-xs">
+                {errors.name?.message}
+              </span>
             </div>
             <div>
               <div className="flex gap-1">
@@ -109,9 +133,12 @@ const TokenCreator = () => {
                   setTokenData({ ...tokenData, symbol: e.target.value })
                 }
               />
-              <p className={`text-xs text-[#787575] mt-1`}>
+              <p className={`text-xs  mt-1 ${errors.symbol?.message ?  'text-red-400':'text-[#787575]'}`}>
                 Max 8 characters in your symbol
               </p>
+              <span className="text-red-400 text-xs">
+                {errors.symbol?.message}
+              </span>
             </div>
           </div>
 
@@ -199,6 +226,7 @@ const TokenCreator = () => {
                     </p>
                   </div>
                 </div>
+                {error && <span className="text-red-400 text-xs">{error}</span>}
               </>
             </div>
             <div>

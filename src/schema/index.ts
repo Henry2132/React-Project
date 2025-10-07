@@ -48,8 +48,8 @@ export const basicSchemaToken: yup.ObjectSchema<Token> = yup.object().shape({
   decimals: yup
     .string()
     .required("Please enter decimals")
-    .min(1, { message: "Decimals must be between 1 and 18." })
-    .max(18, { message: "Decimals must be between 1 and 18." }),
+    .min(1, { message: "Minimum is 1." })
+    .max(18, { message: "Maximum 18." }),
   supply: yup.string().required("Please enter supply"),
   image: yup.mixed(),
   description: yup
