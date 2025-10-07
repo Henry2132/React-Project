@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Input } from "../../component/Input";
 import tele from "../../../images/telegram.png";
 import group from "../../../images/Group.png";
@@ -11,8 +11,9 @@ import Token from "../../../interface/token";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { basicSchemaToken } from "../../../schema";
-import createToken from "../../../services/token/token.service";
+
 import { useNavigate } from "react-router-dom";
+import { createToken } from "../../../services/token/token.service";
 
 const TokenCreator = () => {
   const [tokenData, setTokenData] = useState<Token>({
