@@ -1,6 +1,7 @@
 import * as yup from "yup";
 import { SignUp } from "../interface/singup";
 import { Profile } from "../interface/profile";
+import Token from "../interface/token";
 //Minimum 6 characters, at least one letter and one number
 const passwordRules = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
 const urlRegex =
@@ -40,3 +41,36 @@ export const basicSchemaProfile: yup.ObjectSchema<Profile> = yup
       .required("Please enter url")
       .matches(urlRegex, { message: "Invalid GitHub URL." }),
   });
+
+export const basicSchemaToken: yup.ObjectSchema<Token> = yup.object().shape({
+  name: yup.string().required("Please enter name").max(32),
+  symbol: yup.string().required("Please enter symbol").max(8),
+  decimals: yup
+    .string()
+    .required("Please enter decimals")
+    .min(1, { message: "Minimum is 1." })
+    .max(18, { message: "Maximum 18." }),
+  supply: yup.string().required("Please enter supply"),
+  image: yup.mixed(),
+  description: yup
+    .string()
+    .required("Please enter description")
+    .max(500, { message: "Description cannot exceed 500 characters." }),
+  websiteUrl: yup
+    .string()
+    .required("Please enter url")
+    .matches(urlRegex, { message: "Invalid Website URL." }),
+
+  telegramUrl: yup
+    .string()
+    .required("Please enter url")
+    .matches(urlRegex, { message: "Invalid Telegram URL." }),
+  discordUrl: yup
+    .string()
+    .required("Please enter url")
+    .matches(urlRegex, { message: "Invalid Discord URL." }),
+  xUrl: yup
+    .string()
+    .required("Please enter url")
+    .matches(urlRegex, { message: "Invalid X (Twitter) URL." }),
+});
