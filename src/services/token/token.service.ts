@@ -5,6 +5,7 @@ export const createToken = async(token:FormData)=>{
     return res.data
 }
 
-export const getTokenList = async(token:Token)=>{
-    const res = await api.get("/tokens/",token);
-    return res.data;
+export const getTokenList = async()=>{
+    const res = await api.get("/tokens/");
+    return res.data
+}
