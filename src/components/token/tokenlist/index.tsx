@@ -12,19 +12,23 @@ const TokenList = () => {
   const [openPopUp, setPopUp] = useState<TokenListDetails | null>(null);
   const [tokenList, setListTokenData] = useState<TokenListDetails[]>([]);
   const imgLink = "http://localhost:5035";
-
+  const [page, setPage] = useState(1);
+  const [totalPage,setTotalPage] = useState(0);
+  const [limitPage,setLimitPage] = useState(10);
   useEffect(() => {
     const displayTokenList = async () => {
       try {
-        const res = await getTokenList();
+        const res = await getTokenList(page);
         setListTokenData(res.data);
+        setTotalPage(res.pagination.total);
+        setLimitPage(res.data.pagination.limit);
         console.log("Get token list success:", res);
       } catch (error) {
         console.log(" Error Get token list :", error);
       }
     };
     displayTokenList();
-  }, []);
+  }, [page]);
 
   return (
     <div className="p-6 w-full flex flex-col mt-20">
@@ -172,11 +176,18 @@ const TokenList = () => {
           </ul>
         </div>
         <div className="flex gap-2 mt-4">
-          <button className="px-3 py-1 border rounded bg-white">
+          <button
+            className="px-3 py-1 border rounded bg-white"
+            onClick={() => (page === 1 ? page : setPage(page - 1))}
+          >
             <ArrowLeft />
           </button>
           <span>Page</span>
-          <button className="px-3 py-1 border rounded bg-white">
+          <button className="px-3 py-1 border rounded bg-white" onClick={()=>{if(page >= Math.ceil(totalPage/limitPage) ){
+            page
+          }else{
+            setPage(page+1)
+          }}}>
             <ArrowRight />
           </button>
         </div>
